@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Instrumento {
+  id               String   @id @default(cuid())
+  nombrePersona    String   @map("nombre_persona") @db.VarChar(100)
+  nombreInstrumento String  @map("nombre_instrumento") @db.VarChar(120)
+  numeroParte      String   @unique @map("numero_parte") @db.VarChar(80)
+  numeroSerie      String   @unique @map("numero_serie") @db.VarChar(80)
+  fotoUrl          String?  @map("foto_url") @db.Text
+  creadoEn         DateTime @default(now()) @map("creado_en")
+  actualizadoEn    DateTime @updatedAt @map("actualizado_en")
+
+  @@map("instrumentos")
+}
